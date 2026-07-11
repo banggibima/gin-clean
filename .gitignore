@@ -1,0 +1,29 @@
+# binaries
+bin/
+dist/
+
+# tests
+*.test
+
+# coverage
+coverage.out
+coverage.html
+
+# environment
+.env
+.env.*
+!.env.example
+
+# editors
+.vscode/*
+!.vscode/extensions.json
+.idea
+.cursor
+
+# system
+.DS_Store
+Thumbs.db
+
+# workspace
+go.work
+go.work.sum
