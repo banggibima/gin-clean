@@ -5,18 +5,18 @@ import (
 	"net/http"
 	"strconv"
 
-	"github.com/banggibima/gin-clean/config"
-	authapplication "github.com/banggibima/gin-clean/internal/auth/application"
-	authdelivery "github.com/banggibima/gin-clean/internal/auth/delivery"
-	userapplication "github.com/banggibima/gin-clean/internal/user/application"
-	userdelivery "github.com/banggibima/gin-clean/internal/user/delivery"
-	userinfrastructure "github.com/banggibima/gin-clean/internal/user/infrastructure"
-	"github.com/banggibima/gin-clean/pkg/cache"
-	"github.com/banggibima/gin-clean/pkg/database"
-	"github.com/banggibima/gin-clean/pkg/logger"
-	"github.com/banggibima/gin-clean/pkg/messaging"
-	"github.com/banggibima/gin-clean/pkg/middleware"
-	"github.com/banggibima/gin-clean/pkg/storage"
+	"github.com/banggibima/gin-clean-boilerplate/config"
+	authapplication "github.com/banggibima/gin-clean-boilerplate/internal/auth/application"
+	authdelivery "github.com/banggibima/gin-clean-boilerplate/internal/auth/delivery"
+	userapplication "github.com/banggibima/gin-clean-boilerplate/internal/user/application"
+	userdelivery "github.com/banggibima/gin-clean-boilerplate/internal/user/delivery"
+	userinfrastructure "github.com/banggibima/gin-clean-boilerplate/internal/user/infrastructure"
+	"github.com/banggibima/gin-clean-boilerplate/pkg/cache"
+	"github.com/banggibima/gin-clean-boilerplate/pkg/database"
+	"github.com/banggibima/gin-clean-boilerplate/pkg/logger"
+	"github.com/banggibima/gin-clean-boilerplate/pkg/messaging"
+	"github.com/banggibima/gin-clean-boilerplate/pkg/middleware"
+	"github.com/banggibima/gin-clean-boilerplate/pkg/storage"
 	"github.com/gin-gonic/gin"
 	"go.uber.org/zap"
 )
@@ -68,6 +68,7 @@ func main() {
 
 	app.Use(
 		gin.Recovery(),
+		middleware.CORS(),
 		middleware.Logger(),
 		middleware.Error(),
 	)

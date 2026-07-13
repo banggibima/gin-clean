@@ -3,10 +3,10 @@ package main
 import (
 	"context"
 
-	"github.com/banggibima/gin-clean/pkg/database"
-	"github.com/banggibima/gin-clean/pkg/logger"
+	"github.com/banggibima/gin-clean-boilerplate/pkg/database"
+	"github.com/banggibima/gin-clean-boilerplate/pkg/logger"
+	"github.com/banggibima/gin-clean-boilerplate/pkg/utils"
 	"go.uber.org/zap"
-	"golang.org/x/crypto/bcrypt"
 )
 
 func main() {
@@ -29,10 +29,7 @@ func main() {
 
 	logger.Log.Info("Running seed...")
 
-	password, err := bcrypt.GenerateFromPassword(
-		[]byte("password"),
-		bcrypt.DefaultCost,
-	)
+	password, err := utils.HashPassword("password")
 
 	if err != nil {
 		logger.Log.Fatal(

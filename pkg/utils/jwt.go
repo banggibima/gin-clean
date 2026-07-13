@@ -3,7 +3,7 @@ package utils
 import (
 	"time"
 
-	"github.com/banggibima/gin-clean/config"
+	"github.com/banggibima/gin-clean-boilerplate/config"
 	"github.com/golang-jwt/jwt/v5"
 )
 
@@ -19,7 +19,7 @@ func SignToken(
 	email string,
 ) (string, error) {
 	expiration := time.Now().Add(
-		time.Hour * 24,
+		time.Duration(config.Env.JWTExpiresIn) * time.Second,
 	)
 
 	claims := Claims{
@@ -47,6 +47,10 @@ func VerifyToken(
 		tokenString,
 		&Claims{},
 		func(token *jwt.Token) (any, error) {
+			if _, ok := token.Method.(*jwt.SigningMethodHMAC); !ok {
+				return nil, jwt.ErrTokenSignatureInvalid
+			}
+
 			return []byte(config.Env.JWTSecret), nil
 		},
 	)
@@ -57,7 +61,7 @@ func VerifyToken(
 
 	claims, ok := token.Claims.(*Claims)
 
-	if !ok {
+	if !ok || !token.Valid {
 		return nil, jwt.ErrTokenInvalidClaims
 	}
 

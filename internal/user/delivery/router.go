@@ -1,7 +1,7 @@
 package delivery
 
 import (
-	"github.com/banggibima/gin-clean/pkg/middleware"
+	"github.com/banggibima/gin-clean-boilerplate/pkg/middleware"
 	"github.com/gin-gonic/gin"
 )
 

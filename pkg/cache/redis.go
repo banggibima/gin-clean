@@ -3,9 +3,9 @@ package cache
 import (
 	"context"
 
-	"github.com/banggibima/gin-clean/config"
-	"github.com/banggibima/gin-clean/pkg/errors"
-	"github.com/banggibima/gin-clean/pkg/logger"
+	"github.com/banggibima/gin-clean-boilerplate/config"
+	"github.com/banggibima/gin-clean-boilerplate/pkg/errors"
+	"github.com/banggibima/gin-clean-boilerplate/pkg/logger"
 	"github.com/redis/go-redis/v9"
 	"go.uber.org/zap"
 )

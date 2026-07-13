@@ -6,8 +6,8 @@ import (
 	"path/filepath"
 	"sort"
 
-	"github.com/banggibima/gin-clean/pkg/database"
-	"github.com/banggibima/gin-clean/pkg/logger"
+	"github.com/banggibima/gin-clean-boilerplate/pkg/database"
+	"github.com/banggibima/gin-clean-boilerplate/pkg/logger"
 	"go.uber.org/zap"
 )
 

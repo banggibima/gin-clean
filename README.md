@@ -1,1 +1,1 @@
-# gin-clean
+# gin-clean-boilerplate

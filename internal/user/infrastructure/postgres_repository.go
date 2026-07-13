@@ -3,8 +3,8 @@ package repository
 import (
 	"context"
 
-	"github.com/banggibima/gin-clean/internal/user/domain"
-	"github.com/banggibima/gin-clean/pkg/errors"
+	"github.com/banggibima/gin-clean-boilerplate/internal/user/domain"
+	"github.com/banggibima/gin-clean-boilerplate/pkg/errors"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 

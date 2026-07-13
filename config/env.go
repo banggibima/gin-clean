@@ -10,6 +10,7 @@ import (
 
 type Config struct {
 	AppPort        int
+	CORSOrigin     string
 	DatabaseURL    string
 	RedisURL       string
 	RabbitMQURL    string
@@ -19,7 +20,7 @@ type Config struct {
 	MinIOSecretKey string
 	MinIOBucket    string
 	JWTSecret      string
-	JWTExpiresIn   string
+	JWTExpiresIn   int
 }
 
 var Env = loadConfig()
@@ -29,6 +30,7 @@ func loadConfig() Config {
 
 	return Config{
 		AppPort:        getInt("APP_PORT", 3000),
+		CORSOrigin:     getString("CORS_ORIGIN"),
 		DatabaseURL:    getString("DATABASE_URL"),
 		RedisURL:       getString("REDIS_URL"),
 		RabbitMQURL:    getString("RABBITMQ_URL"),
@@ -38,33 +40,29 @@ func loadConfig() Config {
 		MinIOSecretKey: getString("MINIO_SECRET_KEY"),
 		MinIOBucket:    getString("MINIO_BUCKET"),
 		JWTSecret:      getString("JWT_SECRET"),
-		JWTExpiresIn:   getStringDefault("JWT_EXPIRES_IN", "7d"),
+		JWTExpiresIn:   getInt("JWT_EXPIRES_IN", 604800),
 	}
 }
 
 func getString(key string) string {
 	value := os.Getenv(key)
+
 	if value == "" {
 		log.Fatalf("%s is required", key)
 	}
-	return value
-}
 
-func getStringDefault(key, defaultValue string) string {
-	value := os.Getenv(key)
-	if value == "" {
-		return defaultValue
-	}
 	return value
 }
 
 func getInt(key string, defaultValue int) int {
 	value := os.Getenv(key)
+
 	if value == "" {
 		return defaultValue
 	}
 
 	number, err := strconv.Atoi(value)
+
 	if err != nil {
 		log.Fatalf("%s must be a number", key)
 	}

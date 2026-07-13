@@ -4,8 +4,8 @@ import (
 	"context"
 	"time"
 
-	"github.com/banggibima/gin-clean/internal/user/domain"
-	"github.com/banggibima/gin-clean/pkg/errors"
+	"github.com/banggibima/gin-clean-boilerplate/internal/user/domain"
+	"github.com/banggibima/gin-clean-boilerplate/pkg/errors"
 	"github.com/google/uuid"
 	"golang.org/x/crypto/bcrypt"
 )

@@ -4,7 +4,7 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/banggibima/gin-clean/pkg/utils"
+	"github.com/banggibima/gin-clean-boilerplate/pkg/utils"
 	"github.com/gin-gonic/gin"
 )
 

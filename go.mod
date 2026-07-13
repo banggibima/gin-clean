@@ -1,4 +1,4 @@
-module github.com/banggibima/gin-clean
+module github.com/banggibima/gin-clean-boilerplate
 
 go 1.26.4
 

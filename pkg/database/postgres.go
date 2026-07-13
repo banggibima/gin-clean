@@ -3,9 +3,9 @@ package database
 import (
 	"context"
 
-	"github.com/banggibima/gin-clean/config"
-	"github.com/banggibima/gin-clean/pkg/errors"
-	"github.com/banggibima/gin-clean/pkg/logger"
+	"github.com/banggibima/gin-clean-boilerplate/config"
+	"github.com/banggibima/gin-clean-boilerplate/pkg/errors"
+	"github.com/banggibima/gin-clean-boilerplate/pkg/logger"
 	"github.com/jackc/pgx/v5/pgxpool"
 	"go.uber.org/zap"
 )

@@ -3,7 +3,7 @@ package delivery
 import (
 	"net/http"
 
-	"github.com/banggibima/gin-clean/internal/user/application"
+	"github.com/banggibima/gin-clean-boilerplate/internal/user/application"
 	"github.com/gin-gonic/gin"
 )
 
